@@ -1,0 +1,64 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  filter:
+    drop-shadow(-8px -8px 10px #ffffff) drop-shadow(8px 8px 12px rgba(0, 0, 0, 0.44));
+}
+
+.card>* {
+  background-color: #f4f4f2;
+  border: 1px solid transparent;
+  border-left-color: #ffffff;
+  border-right-color: #ffffff;
+  transition: transform 0.3s ease, border-radius 0.3s ease, border-color 0.3s ease;
+}
+
+.card> :first-child {
+  border-top-color: #ffffff;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
+
+.card> :last-child {
+  border-bottom-color: #ffffff;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.neu-btn {
+  padding: 14px 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Shift everything above the hovered button up as one merged block */
+.card> :has(~ .neu-btn:hover) {
+  transform: translateY(-14px);
+}
+
+/* Round the newly exposed bottom edge right above the hovered button */
+.card> :has(+ .neu-btn:hover) {
+  border-bottom-color: #ffffff;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+/* Keep the hovered button planted under the cursor and round all corners */
+.neu-btn:hover {
+  border-top-color: #ffffff;
+  border-bottom-color: #ffffff;
+  border-radius: 24px;
+}
+
+/* Round the newly exposed top edge right below the hovered button */
+.neu-btn:hover+* {
+  border-top-color: #ffffff;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}
+
+/* Shift everything below the hovered button down as one merged block */
+.neu-btn:hover~* {
+  transform: translateY(14px);
+}
