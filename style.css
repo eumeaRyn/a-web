@@ -19,8 +19,18 @@ body {
   height: 100vh;
 }
 
+#title-container-box {
+  display: flex;
+  position: fixed;
+  backdrop-filter: blur(5px);
+  height: 10%;
+  width: 100%;
+  z-index: 10;
+}
+
 #title-container {
   color: var(--fr-color-light);
+  background-color: var(--bg-color-light);
   display: flex;
   position: relative;
   width: 90vw;
