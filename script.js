@@ -16,6 +16,7 @@ document.getElementById("title-container").querySelector("#schedule").addEventLi
 
 document.querySelectorAll("#schedule-container > *").forEach((btn) => {
   btn.addEventListener('click', (e) => {
+    if (e.target !== e.currentTarget) return;
     if (e.currentTarget.classList.contains("expand-card")) {
       document.querySelectorAll("#schedule-container > *").forEach((item) => {
         if (item !== e.currentTarget) {

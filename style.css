@@ -149,6 +149,7 @@ h1 {
   display: flex;
   flex-direction: column;
   background-color: transparent;
+  cursor: wait;
   transition: all 0.3s ease;
   filter: drop-shadow(-8px -8px 10px #ffffff) drop-shadow(8px 8px 12px rgba(0, 0, 0, 0.44));
 }
@@ -183,11 +184,11 @@ h1 {
 
 .item-href {
   margin: 0;
+  cursor: help;
   border-radius: 0;
   outline: none;
   text-align: left;
   font-size: clamp(16px, 4vw, 36px);
-  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   padding: 14px 20px;
   transition: all 0.3s ease;
@@ -197,15 +198,15 @@ h1 {
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5);
 }
 
-#schedule-container>*:hover,
-#schedule-container>*.expanded {
+#schedule-container>.item-href:hover,
+#schedule-container>.item-href.expanded {
   background-color: var(--bg-color-light);
   border-radius: 24px;
   border: 1px solid #ffffff;
 }
 
-#schedule-container>*:hover+*,
-#schedule-container>*.expanded+* {
+#schedule-container>.item-href:hover+*,
+#schedule-container>.item-href.expanded+* {
   border-top-color: #ffffff;
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
@@ -215,7 +216,7 @@ h1 {
   transform: translateY(-14px) !important;
 }
 
-#schedule-container>*:not(.expanded):not(:has(+*.expanded)):hover~* {
+#schedule-container>.item-href:not(.expanded):not(:has(+*.expanded)):hover~* {
   transform: translateY(14px) !important;
 }
 
@@ -257,10 +258,16 @@ h1 {
   border: 1px solid #ffffff;
 }
 
-.arrow {
-  transition: transform 0.3s ease;
+#schedule-container>*>.expand-content {
+  cursor: not-allowed !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-.expand-card.expanded .arrow {
-  transform: rotate(45deg);
+#schedule-container>*>.expand-content>.expand-inner {
+  font-size: 20px !important;
+  padding: 0 4px;
+  width: fit-content;
+  height: fit-content;
+  cursor: text;
 }
