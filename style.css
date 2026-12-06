@@ -142,6 +142,7 @@ h1 {
   object-fit: cover;
   border-radius: 360px;
   left: 50%;
+  cursor: help;
   transform: translateX(-50%);
 }
 
@@ -260,7 +261,6 @@ h1 {
 
 #schedule-container>*>.expand-content {
   cursor: not-allowed !important;
-  padding: 0 !important;
   margin: 0 !important;
 }
 
@@ -270,4 +270,18 @@ h1 {
   width: fit-content;
   height: fit-content;
   cursor: text;
+}
+
+#schedule-container>div>div>div>iframe {
+  position: relative;
+  display: flex;
+  width: 90%;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 0;
+  padding-top: 28px;
+  margin-left: -4px;
+  display: block;
+  aspect-ratio: 16/9;
 }
