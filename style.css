@@ -10,7 +10,7 @@
   max-height: 100%;
   box-sizing: border-box;
   overflow-y: auto;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 body {
