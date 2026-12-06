@@ -16,13 +16,15 @@ document.getElementById("title-container").querySelector("#schedule").addEventLi
 
 document.querySelectorAll("#schedule-container > *").forEach((btn) => {
   btn.addEventListener('click', (e) => {
-    document.querySelectorAll("#schedule-container > *").forEach((item) => {
-      if (item !== e.currentTarget) {
-        item.querySelector(".expand-content")?.classList.add("hidden");
-        item.classList.remove("expanded");
-      }
-    })
-    e.currentTarget.querySelector(".expand-content")?.classList.toggle("hidden");
-    e.currentTarget.classList.toggle("expanded");
+    if (e.currentTarget.classList.contains("expand-card")) {
+      document.querySelectorAll("#schedule-container > *").forEach((item) => {
+        if (item !== e.currentTarget) {
+          item.querySelector(".expand-content")?.classList.add("hidden");
+          item.classList.remove("expanded");
+        }
+      })
+      e.currentTarget.querySelector(".expand-content")?.classList.toggle("hidden");
+      e.currentTarget.classList.toggle("expanded");
+    }
   })
 })

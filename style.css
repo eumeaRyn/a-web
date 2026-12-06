@@ -149,6 +149,7 @@ h1 {
   display: flex;
   flex-direction: column;
   background-color: transparent;
+  transition: all 0.3s ease;
   filter: drop-shadow(-8px -8px 10px #ffffff) drop-shadow(8px 8px 12px rgba(0, 0, 0, 0.44));
 }
 
@@ -189,40 +190,45 @@ h1 {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   padding: 14px 20px;
+  transition: all 0.3s ease;
 }
 
 .item-href:focus-visible {
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5);
 }
 
-#schedule-container>.item-href:hover,
-#schedule-container>.item-href.expanded {
+#schedule-container>*:hover,
+#schedule-container>*.expanded {
   background-color: var(--bg-color-light);
   border-radius: 24px;
   border: 1px solid #ffffff;
 }
 
-#schedule-container>.item-href:hover+*,
-#schedule-container>.item-href.expanded+* {
+#schedule-container>*:hover+*,
+#schedule-container>*.expanded+* {
   border-top-color: #ffffff;
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
 }
 
-#schedule-container>*:not(.expanded:has(+.item-href:hover)):not(:has(~.item-href.expanded+.item-href:hover)):has(~.item-href:not(.expanded):hover) {
+#schedule-container>*:not(.expanded:has(+*:hover)):not(:has(~*.expanded+*:hover)):has(~*:not(.expanded):hover) {
+  transform: translateY(-14px) !important;
+}
+
+#schedule-container>*:not(.expanded):not(:has(+*.expanded)):hover~* {
+  transform: translateY(14px) !important;
+}
+
+#schedule-container>*.expanded+* {
+  margin-top: 14px !important;
+}
+
+#schedule-container>*:has(+*.expanded) {
+  margin-bottom: 14px !important;
+}
+
+#schedule-container:has(*.expanded) {
   transform: translateY(-14px);
-}
-
-#schedule-container>*:not(.expanded):not(:has(+.item-href.expanded)):hover~.item-href {
-  transform: translateY(14px);
-}
-
-#schedule-container>.item-href.expanded+.item-href {
-  margin-top: 14px;
-}
-
-#schedule-container>.item-href:has(+.item-href.expanded) {
-  margin-bottom: 14px;
 }
 
 .item-href1 {
