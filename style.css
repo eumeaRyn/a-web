@@ -5,6 +5,13 @@
   --button-color-light: #4f46e5;
 }
 
+* {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
 body {
   background-color: var(--bg-color-light);
   color: var(--fr-color-light);
